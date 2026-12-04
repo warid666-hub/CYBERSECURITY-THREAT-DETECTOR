@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CyberKRR Logo">
+  <defs>
+    <linearGradient id="shieldBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="coreGlow" x1="22" y1="22" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Cyber Shield -->
+  <path
+    d="M32 4 L54 12.5 V30.5 C54 44.5 44.6 54.6 32 60 C19.4 54.6 10 44.5 10 30.5 V12.5 Z"
+    fill="url(#shieldBg)"
+    stroke="url(#shieldStroke)"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Subtle Hexagon Accent -->
+  <path
+    d="M32 9.5 L48.5 16 V30 C48.5 41 41.2 49.2 32 54 C22.8 49.2 15.5 41 15.5 30 V16 Z"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-opacity="0.22"
+    stroke-width="1.1"
+  />
+
+  <!-- Semantic Knowledge Graph Edges (Connecting Vulns, Techniques, Indicators, Controls) -->
+  <g stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.88">
+    <line x1="32" y1="18" x2="20" y2="30" />
+    <line x1="32" y1="18" x2="44" y2="30" />
+    <line x1="20" y1="30" x2="32" y2="45" />
+    <line x1="44" y1="30" x2="32" y2="45" />
+    <line x1="20" y1="30" x2="44" y2="30" stroke="#10b981" stroke-dasharray="2.5 2.5" />
+    <line x1="32" y1="18" x2="32" y2="31" />
+    <line x1="32" y1="31" x2="32" y2="45" />
+  </g>
+
+  <!-- Outer Knowledge Nodes -->
+  <circle cx="32" cy="18" r="3.6" fill="#0b101b" stroke="#38bdf8" stroke-width="2" />
+  <circle cx="20" cy="30" r="3.6" fill="#0b101b" stroke="#f59e0b" stroke-width="2" />
+  <circle cx="44" cy="30" r="3.6" fill="#0b101b" stroke="#ef4444" stroke-width="2" />
+  <circle cx="32" cy="45" r="3.6" fill="#0b101b" stroke="#10b981" stroke-width="2" />
+
+  <!-- Central Inference Engine Core -->
+  <circle cx="32" cy="30.5" r="5.2" fill="url(#coreGlow)" stroke="#e0f2fe" stroke-width="1.5" />
+  <circle cx="32" cy="30.5" r="1.8" fill="#0b101b" />
+</svg>

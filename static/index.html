@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberKRR — Cybersecurity Threat Detection & Reasoning System</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <defs>
+            <linearGradient id="logoShieldBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+            <linearGradient id="logoShieldStroke" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+            <linearGradient id="logoCoreGlow" x1="22" y1="22" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L54 12.5 V30.5 C54 44.5 44.6 54.6 32 60 C19.4 54.6 10 44.5 10 30.5 V12.5 Z" fill="url(#logoShieldBg)" stroke="url(#logoShieldStroke)" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M32 9.5 L48.5 16 V30 C48.5 41 41.2 49.2 32 54 C22.8 49.2 15.5 41 15.5 30 V16 Z" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.1" />
+          <g stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.88">
+            <line x1="32" y1="18" x2="20" y2="30" />
+            <line x1="32" y1="18" x2="44" y2="30" />
+            <line x1="20" y1="30" x2="32" y2="45" />
+            <line x1="44" y1="30" x2="32" y2="45" />
+            <line x1="20" y1="30" x2="44" y2="30" stroke="#10b981" stroke-dasharray="2.5 2.5" />
+            <line x1="32" y1="18" x2="32" y2="31" />
+            <line x1="32" y1="31" x2="32" y2="45" />
+          </g>
+          <circle cx="32" cy="18" r="3.6" fill="#0b101b" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="20" cy="30" r="3.6" fill="#0b101b" stroke="#f59e0b" stroke-width="2" />
+          <circle cx="44" cy="30" r="3.6" fill="#0b101b" stroke="#ef4444" stroke-width="2" />
+          <circle cx="32" cy="45" r="3.6" fill="#0b101b" stroke="#10b981" stroke-width="2" />
+          <circle cx="32" cy="30.5" r="5.2" fill="url(#logoCoreGlow)" stroke="#e0f2fe" stroke-width="1.5" />
+          <circle cx="32" cy="30.5" r="1.8" fill="#0b101b" />
+        </svg>
+      </div>
+      <div>
+        <h1>CyberKRR Threat Detection System</h1>
+        <p class="subtitle">
+          Ontology &bull; Forward/Backward Chaining &bull; Defeasible &amp; Abductive Reasoning
+        </p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Main Views">
+      <button class="tab-btn active" data-tab="analyzer" role="tab" aria-selected="true">Threat Analyzer</button>
+      <button class="tab-btn" data-tab="reasoning" role="tab" aria-selected="false">Reasoning &amp; Proof Tree</button>
+      <button class="tab-btn" data-tab="ontology" role="tab" aria-selected="false">Ontology &amp; Rules</button>
+      <button class="tab-btn" data-tab="tests" role="tab" aria-selected="false">Test Cases (6)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: THREAT ANALYZER ==================== -->
+    <section id="tab-analyzer" class="tab-panel active">
+      <div class="analyzer-grid">
+        <!-- Left Sidebar: Scenario Builder -->
+        <aside class="panel builder-panel">
+          <div class="panel-header">
+            <h2>Scenario Input (ABox Facts)</h2>
+            <button id="btn-reset-scenario" class="btn btn-ghost btn-sm" title="Clear all asserted facts">Clear</button>
+          </div>
+
+          <div class="form-group">
+            <label for="scenario-select">Load Pre-Built Test Case</label>
+            <select id="scenario-select"></select>
+            <p id="scenario-desc" class="muted-note"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="asset-focus-select">Configure Asset Facts</label>
+            <select id="asset-focus-select"></select>
+          </div>
+
+          <div class="checklist-card">
+            <h3>1. Asserted Vulnerabilities <span class="badge badge-warn" id="count-vulns">0</span></h3>
+            <div id="vuln-checkboxes" class="checkbox-list"></div>
+          </div>
+
+          <div class="checklist-card">
+            <h3>2. Observed Indicators (IOC/IOA) <span class="badge badge-purple" id="count-inds">0</span></h3>
+            <div id="ind-checkboxes" class="checkbox-list"></div>
+          </div>
+
+          <div class="checklist-card">
+            <h3>3. Active Defensive Controls <span class="badge badge-ok" id="count-ctrls">0</span></h3>
+            <div id="ctrl-checkboxes" class="checkbox-list"></div>
+          </div>
+
+          <div class="checklist-card">
+            <h3>4. Network Links (Lateral Paths)</h3>
+            <div class="link-builder">
+              <select id="link-src"></select>
+              <span class="arrow-sep">&rarr;</span>
+              <select id="link-dst"></select>
+              <button id="btn-add-link" class="btn btn-secondary btn-sm" type="button">Add</button>
+            </div>
+            <div id="network-links-list" class="chip-list"></div>
+          </div>
+
+          <button id="btn-run-analysis" class="btn btn-primary btn-block">
+            Run KRR Inference Engine
+          </button>
+        </aside>
+
+        <!-- Right Workspace: Decision, Graph, Attack Chains, Recommendations -->
+        <div class="workspace-col">
+          <!-- Decision Verdict Banner -->
+          <div id="verdict-card" class="panel verdict-panel">
+            <div class="verdict-top">
+              <div>
+                <span id="verdict-pill" class="verdict-pill">READY</span>
+                <h2 id="verdict-title">Select or customize a scenario to run inference</h2>
+                <p id="verdict-summary" class="verdict-summary"></p>
+              </div>
+              <div class="risk-gauge">
+                <div class="risk-score" id="verdict-score">--</div>
+                <div class="risk-label">Risk Score</div>
+              </div>
+            </div>
+            <div class="metrics-strip">
+              <div class="metric-box"><span class="m-val" id="m-active">0</span><span class="m-lbl">Active Threats</span></div>
+              <div class="metric-box"><span class="m-val" id="m-exposed">0</span><span class="m-lbl">Exposed Paths</span></div>
+              <div class="metric-box"><span class="m-val" id="m-suspected">0</span><span class="m-lbl">Suspected Techs</span></div>
+              <div class="metric-box"><span class="m-val" id="m-defeated">0</span><span class="m-lbl">Defeated Rules</span></div>
+              <div class="metric-box"><span class="m-val" id="m-chains">0</span><span class="m-lbl">Attack Chains</span></div>
+              <div class="metric-box"><span class="m-val" id="m-steps">0</span><span class="m-lbl">Rules Fired</span></div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Knowledge & Inference Graph -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Connected Threat Knowledge &amp; Inference Graph</h2>
+                <p class="muted-note">Visualizing Control &harr; Asset &harr; Vulnerability &harr; Attack Technique &harr; Indicator links</p>
+              </div>
+              <div class="graph-legend">
+                <span class="leg"><i class="dot dot-active"></i>Active Threat</span>
+                <span class="leg"><i class="dot dot-exposed"></i>Exposed</span>
+                <span class="leg"><i class="dot dot-suspected"></i>Suspected</span>
+                <span class="leg"><i class="dot dot-mitigated"></i>Mitigated</span>
+                <span class="leg"><i class="dot dot-rec"></i>Recommended</span>
+              </div>
+            </div>
+            <div id="graph-container" class="graph-container">
+              <svg id="krr-graph" viewBox="0 0 980 430" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div id="graph-node-detail" class="node-detail">Click any node in the graph to inspect its ontology class, attributes, and connections.</div>
+          </div>
+
+          <!-- Two-Column Findings: Attack Chains & Recommendations -->
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Inferred Attack Chains (Rule R6)</h2>
+              </div>
+              <div id="attack-chains-list" class="stack-list"></div>
+
+              <h3 class="subhead">Abductive Root-Cause Hypotheses</h3>
+              <div id="abduction-preview" class="stack-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Recommended Defensive Controls (Rule R7)</h2>
+                <button id="btn-simulate-top" class="btn btn-secondary btn-sm" type="button">What-If: Apply Top Rec</button>
+              </div>
+              <div id="recommendations-list" class="stack-list"></div>
+              <div id="whatif-banner" class="whatif-banner hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REASONING & PROOF TREE ==================== -->
+    <section id="tab-reasoning" class="tab-panel">
+      <div class="two-col">
+        <!-- Forward-Chaining Derivation Trace -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Forward-Chaining Derivation Trace</h2>
+              <p class="muted-note">Ordered fixpoint execution of Horn &amp; defeasible rules (R1&ndash;R8)</p>
+            </div>
+            <select id="trace-filter" class="compact-select">
+              <option value="ALL">All Steps</option>
+              <option value="FIRED">Fired Only</option>
+              <option value="DEFEATED">Defeated (Non-Monotonic)</option>
+            </select>
+          </div>
+          <div id="derivation-trace-list" class="trace-list"></div>
+        </div>
+
+        <!-- Backward-Chaining Goal Prover -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Backward-Chaining Goal Prover (SLD Proof Tree)</h2>
+              <p class="muted-note">Verify any security hypothesis top-down from rules and facts</p>
+            </div>
+          </div>
+
+          <div class="prover-form">
+            <select id="prove-predicate">
+              <option value="ActiveThreat">ActiveThreat(Asset, Technique)</option>
+              <option value="ExposedTo">ExposedTo(Asset, Technique)</option>
+              <option value="SuspectedTechnique">SuspectedTechnique(Asset, Technique)</option>
+              <option value="RecommendControl">RecommendControl(Asset, Control)</option>
+            </select>
+            <select id="prove-arg1"></select>
+            <select id="prove-arg2"></select>
+            <button id="btn-prove" class="btn btn-primary btn-sm" type="button">Prove Goal</button>
+          </div>
+
+          <div id="proof-tree-container" class="proof-tree-box">
+            <p class="muted-note">Select a predicate and arguments above, then click <strong>Prove Goal</strong>.</p>
+          </div>
+
+          <h3 class="subhead">Full Abductive Diagnosis (Indicators &rarr; Candidate Vulnerabilities)</h3>
+          <div id="abduction-full-list" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ONTOLOGY & RULES ==================== -->
+    <section id="tab-ontology" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>TBox Class Hierarchy (subClassOf)</h2>
+              <p class="muted-note">Formal taxonomic inheritance across Assets, Vulnerabilities, Techniques, Indicators &amp; Controls</p>
+            </div>
+            <button id="btn-download-ttl" class="btn btn-secondary btn-sm" type="button">Export RDF/Turtle (.ttl)</button>
+          </div>
+          <div id="class-tree-container" class="tree-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Formal First-Order Logic Rule Base (R1&ndash;R8)</h2>
+              <p class="muted-note">Explicit symbolic inference rules driving all decisions</p>
+            </div>
+          </div>
+          <div id="rule-base-list" class="stack-list"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Semantic Knowledge Graph Triples (Subject &rarr; Predicate &rarr; Object)</h2>
+            <p class="muted-note">Includes asserted and materialized inverse/subsumption triples</p>
+          </div>
+          <input id="triple-search" type="search" class="search-input" placeholder="Filter triples (e.g., VULN_SQLI, exploits, mitigates)..." />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Predicate</th>
+                <th>Object</th>
+                <th>Origin</th>
+              </tr>
+            </thead>
+            <tbody id="triples-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TEST CASES ==================== -->
+    <section id="tab-tests" class="tab-panel">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Instructor Demo &amp; Automated Test Suite</h2>
+            <p class="muted-note">Demonstrates 6 core KRR capabilities: multi-stage chains, defeasible negation, lateral propagation, IAM, abduction, and RCE.</p>
+          </div>
+          <button id="btn-run-all-tests" class="btn btn-primary" type="button">Run All 6 Test Cases</button>
+        </div>
+        <div id="test-summary-bar" class="test-summary-bar hidden"></div>
+        <div id="test-cases-grid" class="test-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
